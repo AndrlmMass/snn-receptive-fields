@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Datasets (downloaded at run time)
+data/
+
+# Container images
+*.sif
+
+# Local run outputs of the training drivers (copy finished runs to results/ to analyse them)
+/experiments/**/results/
+/experiments/**/driver.out
+/results/notmnist_fixed_test/slurm_logs/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

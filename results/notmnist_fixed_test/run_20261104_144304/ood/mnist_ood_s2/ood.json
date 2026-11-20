@@ -1,0 +1,817 @@
+[
+  {
+    "readout": "learned_readout",
+    "rows": [
+      {
+        "statistic": "entropy",
+        "ood": "kmnist",
+        "n_ood": 10000,
+        "auroc": 0.88534535,
+        "auroc_2sided": 0.88534535,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.5564,
+        "silent_frac_ood": 0.001,
+        "oracle": {
+          "tau": -0.06887657898212757,
+          "youden_j": 0.6248,
+          "id_kept": 0.7583,
+          "ood_kept": 0.1335,
+          "auroc": 0.88534535
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": -1.129539449345705,
+            "ood_rejected": 0.1612,
+            "ood_rejected_lo": 0.1413,
+            "ood_rejected_hi": 0.1915,
+            "id_rejected": 0.0088
+          },
+          "0.025": {
+            "tau": -0.9007561196209868,
+            "ood_rejected": 0.289,
+            "ood_rejected_lo": 0.256,
+            "ood_rejected_hi": 0.3117,
+            "id_rejected": 0.0213
+          },
+          "0.05": {
+            "tau": -0.7036803241585432,
+            "ood_rejected": 0.4263,
+            "ood_rejected_lo": 0.3989,
+            "ood_rejected_hi": 0.4477,
+            "id_rejected": 0.0451
+          },
+          "0.1": {
+            "tau": -0.44086362065571205,
+            "ood_rejected": 0.5977,
+            "ood_rejected_lo": 0.58,
+            "ood_rejected_hi": 0.625,
+            "id_rejected": 0.0967
+          },
+          "0.2": {
+            "tau": -0.12151022184822587,
+            "ood_rejected": 0.8157,
+            "ood_rejected_lo": 0.8026,
+            "ood_rejected_hi": 0.8252,
+            "id_rejected": 0.1973
+          }
+        }
+      },
+      {
+        "statistic": "entropy",
+        "ood": "notmnist",
+        "n_ood": 10000,
+        "auroc": 0.79734884,
+        "auroc_2sided": 0.79734884,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.6877,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": -0.05855942582042475,
+          "youden_j": 0.47780000000000006,
+          "id_kept": 0.7435,
+          "ood_kept": 0.2657,
+          "auroc": 0.79734884
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": -1.129539449345705,
+            "ood_rejected": 0.1146,
+            "ood_rejected_lo": 0.1033,
+            "ood_rejected_hi": 0.1345,
+            "id_rejected": 0.0088
+          },
+          "0.025": {
+            "tau": -0.9007561196209868,
+            "ood_rejected": 0.1967,
+            "ood_rejected_lo": 0.1753,
+            "ood_rejected_hi": 0.2119,
+            "id_rejected": 0.0213
+          },
+          "0.05": {
+            "tau": -0.7036803241585432,
+            "ood_rejected": 0.2954,
+            "ood_rejected_lo": 0.2702,
+            "ood_rejected_hi": 0.317,
+            "id_rejected": 0.0451
+          },
+          "0.1": {
+            "tau": -0.44086362065571205,
+            "ood_rejected": 0.4515,
+            "ood_rejected_lo": 0.4328,
+            "ood_rejected_hi": 0.4745,
+            "id_rejected": 0.0967
+          },
+          "0.2": {
+            "tau": -0.12151022184822587,
+            "ood_rejected": 0.6648,
+            "ood_rejected_lo": 0.6494,
+            "ood_rejected_hi": 0.6759,
+            "id_rejected": 0.1973
+          }
+        }
+      },
+      {
+        "statistic": "entropy",
+        "ood": "fmnist",
+        "n_ood": 10000,
+        "auroc": 0.73471848,
+        "auroc_2sided": 0.73471848,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.7588,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": -0.06228385870001668,
+          "youden_j": 0.3898,
+          "id_kept": 0.749,
+          "ood_kept": 0.3592,
+          "auroc": 0.73471848
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": -1.129539449345705,
+            "ood_rejected": 0.0687,
+            "ood_rejected_lo": 0.0604,
+            "ood_rejected_hi": 0.0846,
+            "id_rejected": 0.0088
+          },
+          "0.025": {
+            "tau": -0.9007561196209868,
+            "ood_rejected": 0.1333,
+            "ood_rejected_lo": 0.1172,
+            "ood_rejected_hi": 0.1491,
+            "id_rejected": 0.0213
+          },
+          "0.05": {
+            "tau": -0.7036803241585432,
+            "ood_rejected": 0.2244,
+            "ood_rejected_lo": 0.205,
+            "ood_rejected_hi": 0.246,
+            "id_rejected": 0.0451
+          },
+          "0.1": {
+            "tau": -0.44086362065571205,
+            "ood_rejected": 0.3744,
+            "ood_rejected_lo": 0.3577,
+            "ood_rejected_hi": 0.394,
+            "id_rejected": 0.0967
+          },
+          "0.2": {
+            "tau": -0.12151022184822587,
+            "ood_rejected": 0.5712,
+            "ood_rejected_lo": 0.5576,
+            "ood_rejected_hi": 0.5827,
+            "id_rejected": 0.1973
+          }
+        }
+      },
+      {
+        "statistic": "margin",
+        "ood": "kmnist",
+        "n_ood": 10000,
+        "auroc": 0.87508667,
+        "auroc_2sided": 0.87508667,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.639,
+        "silent_frac_ood": 0.001,
+        "oracle": {
+          "tau": 0.9833240049515984,
+          "youden_j": 0.6172000000000001,
+          "id_kept": 0.7415,
+          "ood_kept": 0.1243,
+          "auroc": 0.87508667
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.07460798172242152,
+            "ood_rejected": 0.0635,
+            "ood_rejected_lo": 0.0453,
+            "ood_rejected_hi": 0.0922,
+            "id_rejected": 0.0078
+          },
+          "0.025": {
+            "tau": 0.20894060006178494,
+            "ood_rejected": 0.1697,
+            "ood_rejected_lo": 0.1435,
+            "ood_rejected_hi": 0.1969,
+            "id_rejected": 0.0212
+          },
+          "0.05": {
+            "tau": 0.44504203562360894,
+            "ood_rejected": 0.3313,
+            "ood_rejected_lo": 0.3026,
+            "ood_rejected_hi": 0.3665,
+            "id_rejected": 0.0459
+          },
+          "0.1": {
+            "tau": 0.769240255265819,
+            "ood_rejected": 0.5708,
+            "ood_rejected_lo": 0.5242,
+            "ood_rejected_hi": 0.5949,
+            "id_rejected": 0.0957
+          },
+          "0.2": {
+            "tau": 0.9578326366252462,
+            "ood_rejected": 0.8064,
+            "ood_rejected_lo": 0.7915,
+            "ood_rejected_hi": 0.8185,
+            "id_rejected": 0.1981
+          }
+        }
+      },
+      {
+        "statistic": "margin",
+        "ood": "notmnist",
+        "n_ood": 10000,
+        "auroc": 0.79303134,
+        "auroc_2sided": 0.79303134,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.7227,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.98313783492237,
+          "youden_j": 0.47559999999999997,
+          "id_kept": 0.7424,
+          "ood_kept": 0.2668,
+          "auroc": 0.79303134
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.07460798172242152,
+            "ood_rejected": 0.0468,
+            "ood_rejected_lo": 0.034,
+            "ood_rejected_hi": 0.0691,
+            "id_rejected": 0.0078
+          },
+          "0.025": {
+            "tau": 0.20894060006178494,
+            "ood_rejected": 0.1212,
+            "ood_rejected_lo": 0.1041,
+            "ood_rejected_hi": 0.1411,
+            "id_rejected": 0.0212
+          },
+          "0.05": {
+            "tau": 0.44504203562360894,
+            "ood_rejected": 0.2525,
+            "ood_rejected_lo": 0.2275,
+            "ood_rejected_hi": 0.2808,
+            "id_rejected": 0.0459
+          },
+          "0.1": {
+            "tau": 0.769240255265819,
+            "ood_rejected": 0.4419,
+            "ood_rejected_lo": 0.4029,
+            "ood_rejected_hi": 0.4653,
+            "id_rejected": 0.0957
+          },
+          "0.2": {
+            "tau": 0.9578326366252462,
+            "ood_rejected": 0.6619,
+            "ood_rejected_lo": 0.6479,
+            "ood_rejected_hi": 0.677,
+            "id_rejected": 0.1981
+          }
+        }
+      },
+      {
+        "statistic": "margin",
+        "ood": "fmnist",
+        "n_ood": 10000,
+        "auroc": 0.73317561,
+        "auroc_2sided": 0.73317561,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.7805,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.9849437308094878,
+          "youden_j": 0.3883,
+          "id_kept": 0.734,
+          "ood_kept": 0.3457,
+          "auroc": 0.73317561
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.07460798172242152,
+            "ood_rejected": 0.0385,
+            "ood_rejected_lo": 0.027,
+            "ood_rejected_hi": 0.0573,
+            "id_rejected": 0.0078
+          },
+          "0.025": {
+            "tau": 0.20894060006178494,
+            "ood_rejected": 0.0995,
+            "ood_rejected_lo": 0.0857,
+            "ood_rejected_hi": 0.1147,
+            "id_rejected": 0.0212
+          },
+          "0.05": {
+            "tau": 0.44504203562360894,
+            "ood_rejected": 0.1998,
+            "ood_rejected_lo": 0.1809,
+            "ood_rejected_hi": 0.2241,
+            "id_rejected": 0.0459
+          },
+          "0.1": {
+            "tau": 0.769240255265819,
+            "ood_rejected": 0.3679,
+            "ood_rejected_lo": 0.3344,
+            "ood_rejected_hi": 0.3902,
+            "id_rejected": 0.0957
+          },
+          "0.2": {
+            "tau": 0.9578326366252462,
+            "ood_rejected": 0.5707,
+            "ood_rejected_lo": 0.5539,
+            "ood_rejected_hi": 0.5857,
+            "id_rejected": 0.1981
+          }
+        }
+      },
+      {
+        "statistic": "maxp",
+        "ood": "kmnist",
+        "n_ood": 10000,
+        "auroc": 0.87933284,
+        "auroc_2sided": 0.87933284,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.6174,
+        "silent_frac_ood": 0.001,
+        "oracle": {
+          "tau": 0.9877562095425843,
+          "youden_j": 0.6207,
+          "id_kept": 0.761,
+          "ood_kept": 0.1403,
+          "auroc": 0.87933284
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.47815079177405084,
+            "ood_rejected": 0.1146,
+            "ood_rejected_lo": 0.0994,
+            "ood_rejected_hi": 0.1394,
+            "id_rejected": 0.0077
+          },
+          "0.025": {
+            "tau": 0.5640148635569702,
+            "ood_rejected": 0.2113,
+            "ood_rejected_lo": 0.1842,
+            "ood_rejected_hi": 0.235,
+            "id_rejected": 0.0211
+          },
+          "0.05": {
+            "tau": 0.6955913591771762,
+            "ood_rejected": 0.3619,
+            "ood_rejected_lo": 0.3285,
+            "ood_rejected_hi": 0.389,
+            "id_rejected": 0.0452
+          },
+          "0.1": {
+            "tau": 0.8706014557706728,
+            "ood_rejected": 0.5797,
+            "ood_rejected_lo": 0.5498,
+            "ood_rejected_hi": 0.6076,
+            "id_rejected": 0.0961
+          },
+          "0.2": {
+            "tau": 0.9764076932222414,
+            "ood_rejected": 0.8104,
+            "ood_rejected_lo": 0.7988,
+            "ood_rejected_hi": 0.8238,
+            "id_rejected": 0.1966
+          }
+        }
+      },
+      {
+        "statistic": "maxp",
+        "ood": "notmnist",
+        "n_ood": 10000,
+        "auroc": 0.79493462,
+        "auroc_2sided": 0.79493462,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.7138,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.9907537061364556,
+          "youden_j": 0.4774,
+          "id_kept": 0.7418,
+          "ood_kept": 0.2644,
+          "auroc": 0.79493462
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.47815079177405084,
+            "ood_rejected": 0.0785,
+            "ood_rejected_lo": 0.0691,
+            "ood_rejected_hi": 0.0947,
+            "id_rejected": 0.0077
+          },
+          "0.025": {
+            "tau": 0.5640148635569702,
+            "ood_rejected": 0.1479,
+            "ood_rejected_lo": 0.1272,
+            "ood_rejected_hi": 0.1687,
+            "id_rejected": 0.0211
+          },
+          "0.05": {
+            "tau": 0.6955913591771762,
+            "ood_rejected": 0.2692,
+            "ood_rejected_lo": 0.2419,
+            "ood_rejected_hi": 0.2927,
+            "id_rejected": 0.0452
+          },
+          "0.1": {
+            "tau": 0.8706014557706728,
+            "ood_rejected": 0.4439,
+            "ood_rejected_lo": 0.4199,
+            "ood_rejected_hi": 0.4682,
+            "id_rejected": 0.0961
+          },
+          "0.2": {
+            "tau": 0.9764076932222414,
+            "ood_rejected": 0.6617,
+            "ood_rejected_lo": 0.6508,
+            "ood_rejected_hi": 0.6777,
+            "id_rejected": 0.1966
+          }
+        }
+      },
+      {
+        "statistic": "maxp",
+        "ood": "fmnist",
+        "n_ood": 10000,
+        "auroc": 0.73373253,
+        "auroc_2sided": 0.73373253,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.7747,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.9908738907510212,
+          "youden_j": 0.38920000000000005,
+          "id_kept": 0.7407,
+          "ood_kept": 0.3515,
+          "auroc": 0.73373253
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.47815079177405084,
+            "ood_rejected": 0.0523,
+            "ood_rejected_lo": 0.0457,
+            "ood_rejected_hi": 0.0668,
+            "id_rejected": 0.0077
+          },
+          "0.025": {
+            "tau": 0.5640148635569702,
+            "ood_rejected": 0.1149,
+            "ood_rejected_lo": 0.0992,
+            "ood_rejected_hi": 0.1292,
+            "id_rejected": 0.0211
+          },
+          "0.05": {
+            "tau": 0.6955913591771762,
+            "ood_rejected": 0.2094,
+            "ood_rejected_lo": 0.1874,
+            "ood_rejected_hi": 0.2302,
+            "id_rejected": 0.0452
+          },
+          "0.1": {
+            "tau": 0.8706014557706728,
+            "ood_rejected": 0.369,
+            "ood_rejected_lo": 0.3461,
+            "ood_rejected_hi": 0.3911,
+            "id_rejected": 0.0961
+          },
+          "0.2": {
+            "tau": 0.9764076932222414,
+            "ood_rejected": 0.5708,
+            "ood_rejected_lo": 0.5582,
+            "ood_rejected_hi": 0.5858,
+            "id_rejected": 0.1966
+          }
+        }
+      },
+      {
+        "statistic": "total_rate",
+        "ood": "kmnist",
+        "n_ood": 10000,
+        "auroc": 0.532950085,
+        "auroc_2sided": 0.532950085,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.9336,
+        "silent_frac_ood": 0.001,
+        "oracle": {
+          "tau": 0.025857144071700512,
+          "youden_j": 0.04909999999999998,
+          "id_kept": 0.3585,
+          "ood_kept": 0.3094,
+          "auroc": 0.532950085
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.00234257136566157,
+            "ood_rejected": 0.0242,
+            "ood_rejected_lo": 0.0211,
+            "ood_rejected_hi": 0.0281,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038857143647874183,
+            "ood_rejected": 0.0401,
+            "ood_rejected_lo": 0.0364,
+            "ood_rejected_hi": 0.0453,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.0056271423935868375,
+            "ood_rejected": 0.0614,
+            "ood_rejected_lo": 0.0569,
+            "ood_rejected_hi": 0.0686,
+            "id_rejected": 0.0458
+          },
+          "0.1": {
+            "tau": 0.00805714250982419,
+            "ood_rejected": 0.106,
+            "ood_rejected_lo": 0.0995,
+            "ood_rejected_hi": 0.1132,
+            "id_rejected": 0.084
+          },
+          "0.2": {
+            "tau": 0.012114285316783935,
+            "ood_rejected": 0.207,
+            "ood_rejected_lo": 0.1945,
+            "ood_rejected_hi": 0.2184,
+            "id_rejected": 0.1765
+          }
+        }
+      },
+      {
+        "statistic": "total_rate",
+        "ood": "notmnist",
+        "n_ood": 10000,
+        "auroc": 0.230847065,
+        "auroc_2sided": 0.769152935,
+        "tail": "upper",
+        "fpr_at_95tpr": 0.9462,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.0023730289681774502,
+          "youden_j": 0.016300000000000092,
+          "id_kept": 0.9885,
+          "ood_kept": 0.9722,
+          "auroc": 0.230847065
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.00234257136566157,
+            "ood_rejected": 0.0274,
+            "ood_rejected_lo": 0.0244,
+            "ood_rejected_hi": 0.0302,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038857143647874183,
+            "ood_rejected": 0.0385,
+            "ood_rejected_lo": 0.0367,
+            "ood_rejected_hi": 0.0424,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.0056271423935868375,
+            "ood_rejected": 0.0519,
+            "ood_rejected_lo": 0.0495,
+            "ood_rejected_hi": 0.0538,
+            "id_rejected": 0.0458
+          },
+          "0.1": {
+            "tau": 0.00805714250982419,
+            "ood_rejected": 0.0662,
+            "ood_rejected_lo": 0.064,
+            "ood_rejected_hi": 0.0692,
+            "id_rejected": 0.084
+          },
+          "0.2": {
+            "tau": 0.012114285316783935,
+            "ood_rejected": 0.097,
+            "ood_rejected_lo": 0.093,
+            "ood_rejected_hi": 0.1,
+            "id_rejected": 0.1765
+          }
+        }
+      },
+      {
+        "statistic": "total_rate",
+        "ood": "fmnist",
+        "n_ood": 10000,
+        "auroc": 0.274516635,
+        "auroc_2sided": 0.725483365,
+        "tail": "upper",
+        "fpr_at_95tpr": 0.9162,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.004000000006849094,
+          "youden_j": 0.03960000000000008,
+          "id_kept": 0.9735,
+          "ood_kept": 0.9339,
+          "auroc": 0.274516635
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.00234257136566157,
+            "ood_rejected": 0.045,
+            "ood_rejected_lo": 0.0417,
+            "ood_rejected_hi": 0.0503,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038857143647874183,
+            "ood_rejected": 0.0645,
+            "ood_rejected_lo": 0.0612,
+            "ood_rejected_hi": 0.0692,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.0056271423935868375,
+            "ood_rejected": 0.081,
+            "ood_rejected_lo": 0.0781,
+            "ood_rejected_hi": 0.0851,
+            "id_rejected": 0.0458
+          },
+          "0.1": {
+            "tau": 0.00805714250982419,
+            "ood_rejected": 0.1059,
+            "ood_rejected_lo": 0.1025,
+            "ood_rejected_hi": 0.1098,
+            "id_rejected": 0.084
+          },
+          "0.2": {
+            "tau": 0.012114285316783935,
+            "ood_rejected": 0.1479,
+            "ood_rejected_lo": 0.144,
+            "ood_rejected_hi": 0.15,
+            "id_rejected": 0.1765
+          }
+        }
+      },
+      {
+        "statistic": "topk_sum",
+        "ood": "kmnist",
+        "n_ood": 10000,
+        "auroc": 0.541551105,
+        "auroc_2sided": 0.541551105,
+        "tail": "lower",
+        "fpr_at_95tpr": 0.931,
+        "silent_frac_ood": 0.001,
+        "oracle": {
+          "tau": 0.022764676467278696,
+          "youden_j": 0.061299999999999966,
+          "id_kept": 0.4079,
+          "ood_kept": 0.3466,
+          "auroc": 0.541551105
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.0023142856513186415,
+            "ood_rejected": 0.0247,
+            "ood_rejected_lo": 0.0215,
+            "ood_rejected_hi": 0.0288,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038571428700834077,
+            "ood_rejected": 0.042,
+            "ood_rejected_lo": 0.0376,
+            "ood_rejected_hi": 0.0468,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.005485713887901511,
+            "ood_rejected": 0.0633,
+            "ood_rejected_lo": 0.0592,
+            "ood_rejected_hi": 0.071,
+            "id_rejected": 0.0456
+          },
+          "0.1": {
+            "tau": 0.0077999996865401044,
+            "ood_rejected": 0.1099,
+            "ood_rejected_lo": 0.1042,
+            "ood_rejected_hi": 0.1174,
+            "id_rejected": 0.083
+          },
+          "0.2": {
+            "tau": 0.011599999864120036,
+            "ood_rejected": 0.2176,
+            "ood_rejected_lo": 0.2054,
+            "ood_rejected_hi": 0.226,
+            "id_rejected": 0.1774
+          }
+        }
+      },
+      {
+        "statistic": "topk_sum",
+        "ood": "notmnist",
+        "n_ood": 10000,
+        "auroc": 0.235628005,
+        "auroc_2sided": 0.764371995,
+        "tail": "upper",
+        "fpr_at_95tpr": 0.9456,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.0032646945530400923,
+          "youden_j": 0.016900000000000026,
+          "id_kept": 0.981,
+          "ood_kept": 0.9641,
+          "auroc": 0.235628005
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.0023142856513186415,
+            "ood_rejected": 0.0276,
+            "ood_rejected_lo": 0.0248,
+            "ood_rejected_hi": 0.0313,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038571428700834077,
+            "ood_rejected": 0.0403,
+            "ood_rejected_lo": 0.0374,
+            "ood_rejected_hi": 0.0433,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.005485713887901511,
+            "ood_rejected": 0.053,
+            "ood_rejected_lo": 0.0516,
+            "ood_rejected_hi": 0.0555,
+            "id_rejected": 0.0456
+          },
+          "0.1": {
+            "tau": 0.0077999996865401044,
+            "ood_rejected": 0.0685,
+            "ood_rejected_lo": 0.0661,
+            "ood_rejected_hi": 0.0711,
+            "id_rejected": 0.083
+          },
+          "0.2": {
+            "tau": 0.011599999864120036,
+            "ood_rejected": 0.1004,
+            "ood_rejected_lo": 0.0971,
+            "ood_rejected_hi": 0.1025,
+            "id_rejected": 0.1774
+          }
+        }
+      },
+      {
+        "statistic": "topk_sum",
+        "ood": "fmnist",
+        "n_ood": 10000,
+        "auroc": 0.279984445,
+        "auroc_2sided": 0.720015555,
+        "tail": "upper",
+        "fpr_at_95tpr": 0.9137,
+        "silent_frac_ood": 0.0011,
+        "oracle": {
+          "tau": 0.004028571101131324,
+          "youden_j": 0.04139999999999999,
+          "id_kept": 0.9729,
+          "ood_kept": 0.9315,
+          "auroc": 0.279984445
+        },
+        "at_alpha": {
+          "0.01": {
+            "tau": 0.0023142856513186415,
+            "ood_rejected": 0.0456,
+            "ood_rejected_lo": 0.0423,
+            "ood_rejected_hi": 0.0519,
+            "id_rejected": 0.0112
+          },
+          "0.025": {
+            "tau": 0.0038571428700834077,
+            "ood_rejected": 0.0666,
+            "ood_rejected_lo": 0.0625,
+            "ood_rejected_hi": 0.0707,
+            "id_rejected": 0.026
+          },
+          "0.05": {
+            "tau": 0.005485713887901511,
+            "ood_rejected": 0.0829,
+            "ood_rejected_lo": 0.0808,
+            "ood_rejected_hi": 0.0875,
+            "id_rejected": 0.0456
+          },
+          "0.1": {
+            "tau": 0.0077999996865401044,
+            "ood_rejected": 0.1091,
+            "ood_rejected_lo": 0.1062,
+            "ood_rejected_hi": 0.1126,
+            "id_rejected": 0.083
+          },
+          "0.2": {
+            "tau": 0.011599999864120036,
+            "ood_rejected": 0.151,
+            "ood_rejected_lo": 0.148,
+            "ood_rejected_hi": 0.1548,
+            "id_rejected": 0.1774
+          }
+        }
+      }
+    ]
+  }
+]

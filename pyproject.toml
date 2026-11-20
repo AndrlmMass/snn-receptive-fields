@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurosnn"
+version = "0.1.0"
+description = "Spiking neural network with oriented receptive fields, trace-STDP and reward-modulated Hebbian learning"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Anonymous" }]
+requires-python = ">=3.12"
+# Lower bounds follow the tested environment; environment.yml pins the exact versions.
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.15",
+    "scikit-learn>=1.7",
+    "matplotlib>=3.10",
+    "numba>=0.61",
+    "torch>=2.6",
+    "torchvision>=0.21",
+    "librosa>=0.11",
+    "deeplake>=3.9.52,<4",   # notMNIST loader uses the v3 API (deeplake.load / deepcopy)
+    "tqdm>=4.67",
+    "pillow>=10.4",
+    "psutil>=7.0",
+    "networkx>=3.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["neurosnn*"]

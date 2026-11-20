@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Bayesian information criterion (BIC; lower is better) of the candidate GLMMs.
+Rows give how dataset enters the linear predictor, columns the response distribution, for
+each experiment. All models include a per-seed random intercept, dropped where its variance
+is estimated at zero.}
+\label{tab:model_selection}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Experiment 1 (140 runs)} & \multicolumn{3}{c}{Experiment 2 (60 runs)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+& \multicolumn{2}{c}{Beta-binomial} & & \multicolumn{2}{c}{Beta-binomial} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}
+Dataset term & shared $\phi$ & $\phi$ per dataset & Binomial & shared $\phi$ & $\phi$ per dataset & Binomial \\
+\midrule
+Fixed: configuration $\times$ dataset & 1495.7$^{\dagger}$ & n.e. & \textbf{1483.5} & 786.7$^{\dagger}$ & \textbf{779.2} & 1206.7 \\
+Random: $(1 \mid \text{dataset})$ & 1675.5 & 1660.2 & 2000.3 & 856.0 & 852.2 & 2511.0 \\
+Random: $+ (1 \mid \text{configuration}{:}\text{dataset})$ & 1536.5 & n.e. & 1523.8 & 814.4 & 816.9 & 957.7 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{\linewidth}
+\footnotesize \textit{Note.} $^{\dagger}$The model reported in the main text. Bold marks the
+lowest BIC within each experiment. n.e.: not estimable, because the dispersion of at least one
+dataset diverges ($\hat{\phi} \to \infty$, a seed-to-seed spread within binomial sampling
+noise), which leaves the likelihood flat in that direction. BIC values are comparable only
+within an experiment.
+\end{minipage}
+\end{table}

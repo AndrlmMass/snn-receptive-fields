@@ -1,0 +1,51 @@
+\begingroup\footnotesize
+\setlength{\LTpost}{0pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{0.6cm}}
+    \caption{Experiment 2 beta-binomial GLMM of learned-readout accuracy: fixed-effect
+    estimates on the logit scale. The reference cell is \textit{RF} (receptive
+    fields trained with R-Hebb) on MNIST, so \textit{Random} and \textit{Frozen} are the effects on
+    MNIST of replacing the receptive fields with random connectivity and of disabling
+    R-Hebb, and each interaction row is how that effect changes on the named
+    dataset.\label{tab:glmm_phase2}}\\
+    \toprule
+    \textbf{Fixed effect} & Est. & \textit{z} & \textit{p} & \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Fixed effect & Est. & \textit{z} & \textit{p} & \\
+    \midrule
+    \endhead
+    $\hat{\beta}_0$ (intercept) & 2.850 & 38.90 & $<.001$ & ***\\
+    \multicolumn{5}{l}{\textit{Configuration (vs.\ \textit{RF})}}\\
+    $\hat{\beta}_{1}$ (Random) & $-$.638 & $-$6.92 & $<.001$ & ***\\
+    $\hat{\beta}_{2}$ (Frozen) & $-$1.082 & $-$12.41 & $<.001$ & ***\\
+    \multicolumn{5}{l}{\textit{Dataset (vs.\ MNIST)}}\\
+    $\hat{\beta}_{3}$ (FMNIST) & $-$1.888 & $-$22.96 & $<.001$ & ***\\
+    $\hat{\beta}_{4}$ (KMNIST) & $-$1.724 & $-$20.79 & $<.001$ & ***\\
+    $\hat{\beta}_{5}$ (notMNIST) & $-$1.436 & $-$16.55 & $<.001$ & ***\\
+    \multicolumn{5}{l}{\textit{Configuration $\times$ dataset}}\\
+    $\hat{\beta}_{6}$ (Random$\times$FMNIST) & .846 & 7.91 & $<.001$ & ***\\
+    $\hat{\beta}_{7}$ (Frozen$\times$FMNIST) & .628 & 6.22 & $<.001$ & ***\\
+    $\hat{\beta}_{8}$ (Random$\times$KMNIST) & .455 & 4.27 & $<.001$ & ***\\
+    $\hat{\beta}_{9}$ (Frozen$\times$KMNIST) & .093 & 0.92 & $.358$ & \\
+    $\hat{\beta}_{10}$ (Random$\times$notMNIST) & 1.036 & 8.93 & $<.001$ & ***\\
+    $\hat{\beta}_{11}$ (Frozen$\times$notMNIST) & .666 & 6.22 & $<.001$ & ***\\
+\end{longtable}
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{\bigskipamount}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedleft\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{0.6cm}}
+    \midrule
+    \textbf{Parameter} & Est. & & & \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Parameter & Est. & & & \\
+    \midrule
+    \endhead
+    \multicolumn{5}{l}{\textit{Random effect variance}}\\
+    Seed & --- & & &\\
+    \multicolumn{5}{l}{\textit{Dispersion}}\\
+    Model & 768 & & &\\
+    \bottomrule
+    \caption*{Wald $p$-values. Significance: * $p<.05$, ** $p<.01$, *** $p<.001$. The seed intercept was singular and was dropped.}\\
+\end{longtable}
+\endgroup
