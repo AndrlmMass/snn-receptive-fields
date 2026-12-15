@@ -7,7 +7,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.ticker import MaxNLocator, FormatStrFormatter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_risk_coverage import PALETTES  # noqa: E402
+from plot_risk_coverage import PALETTES, pct  # noqa: E402
 
 OUT = os.path.join("results", "interp", "model")
 # Rose and slate are this figure's own duskier variants of the project pair; sage is
@@ -32,10 +32,10 @@ for r in read(os.path.join(OUT,"prediction_draws.csv")):
 for r in read(os.path.join(OUT,"model_data.csv")):
     O[(int(r["phase"]),r["response"],r["dataset"],r["cond"])].append(float(r["acc"]))
 
-# Greyscale for print, coded as in the Experiment 2 figure (plot_frozen_vs_plastic.py):
-# Random = hatched box, Frozen = grey box, every other change = white box; seeds are plain
-# circles throughout. Baseline is the dashed reference line.
-STYLE={"oriented":("white","","o"),"random":("white","//////","o"),"frozen":("#d9d9d9","","o")}
+# Black and white, as the Experiment 2 figure (plot_frozen_vs_plastic.py): every box is plain
+# white (the x labels name each condition, so no hatch/grey
+# coding); seeds are plain circles. Default is the dashed reference line.
+STYLE={"oriented":("white","","o"),"random":("white","","o"),"frozen":("white","","o")}
 plt.rcParams["hatch.linewidth"]=.5
 def box(ax,x,vals,kind,w=.50):
     fc,hatch,_=STYLE[kind]
@@ -57,8 +57,8 @@ def glyph(ax,x,y,c,label,fs,hw=.055,bh=.030,wh=.058):
 
 DS=["mnist","kmnist","fmnist","notmnist"]   # panel order of the Experiment 2 figure
 NICE={"mnist":"MNIST","kmnist":"KMNIST","notmnist":"notMNIST","fmnist":"FMNIST","svhn":"SVHN"}
-# Baseline is the GLMM's reference level and the dashed reference line only -- drawing it as a
-# box too would show the same cell twice. Every box names its one change from Baseline:
+# Default is the GLMM's reference and the dashed reference line only -- drawing it as a
+# box too would show the same cell twice. Every box names its one change from Default:
 # + adds a component, − removes one, a bare name replaces one. Grouped as learning rule,
 # connectivity, prior.
 REF="base_ori"
@@ -93,7 +93,7 @@ for j,(ax,ds) in enumerate(zip(flat,DS)):
     else:    ax.tick_params(axis="x",labelbottom=False)
     ax.set_xlim(-.7,len(ORDER)-.3)
     ax.tick_params(axis="y",labelsize=BASE-0.5)
-    # At least 3 y-ticks per panel (author's request, 2026-11-20): the largest two-decimal
+    # At least 3 y-ticks per panel: the largest two-decimal
     # step that puts 3-4 ticks inside the panel's range. A fixed locator gave KMNIST and
     # notMNIST only two ticks (step 0.05).
     y0,y1=ax.get_ylim()
@@ -101,7 +101,9 @@ for j,(ax,ds) in enumerate(zip(flat,DS)):
         tk=np.arange(np.ceil(round(y0/st,6))*st, y1+1e-9, st)
         if 3<=len(tk)<=4: break
     ax.set_yticks(np.round(tk,2)); ax.set_ylim(y0,y1)
-    ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
+    # Whole percents, as the Experiment 2 figure; steps are
+    # multiples of 0.01, so every tick is an integer percent.
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(pct))
     ax.yaxis.grid(True,color=RULE,lw=.4,alpha=.55); ax.set_axisbelow(True)
     ax.set_title(NICE[ds],fontsize=BASE,pad=3)
     if j%2==0: ax.set_ylabel("predicted accuracy",fontsize=BASE)
@@ -111,7 +113,7 @@ for j,(ax,ds) in enumerate(zip(flat,DS)):
 # In the 2 x 2 layout it is labelled at the right of both right-hand panels.
 for j in (1,3):
     fz_j=np.mean(D[(1,"probe",DS[j],REF)])
-    flat[j].annotate("Baseline",xy=(1.0,fz_j),xycoords=("axes fraction","data"),
+    flat[j].annotate("Default",xy=(1.0,fz_j),xycoords=("axes fraction","data"),
                      xytext=(3,0),textcoords="offset points",ha="left",va="center",
                      fontsize=BASE-0.5,annotation_clip=False)
 fig.tight_layout()

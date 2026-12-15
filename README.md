@@ -37,7 +37,7 @@ results/                        run outputs (see "Included results"), GLMM input
 ```
 
 In the code, `phase1` = Experiment 1 and `phase2` = Experiment 2. Condition labels map to
-the article as follows. Experiment 1: `base_ori` Baseline, `base_rnd` Random, `triplet`
+the article as follows. Experiment 1: `base_ori` Default, `base_rnd` Random, `triplet`
 Triplet, `frozen` Frozen, `ee_off` -Recurrence, `ie_off` -Inhibition, `vogels` +iSTDP.
 Experiment 2: `oriented` RF, `random` Random, `frozen` Frozen.
 

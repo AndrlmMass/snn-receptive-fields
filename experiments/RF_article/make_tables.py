@@ -48,7 +48,7 @@ PRETTY = {"mnist": "MNIST", "fmnist": "FMNIST", "kmnist": "KMNIST",
           "notmnist": "notMNIST", "svhn": "SVHN"}
 # Base/+/- names as in the Methods and the phase-1 figure: signed labels add or remove a
 # component, unsigned ones replace it.
-COND = {"base_ori": "Baseline", "triplet": "Triplet", "vogels": "$+$iSTDP",
+COND = {"base_ori": "Default", "triplet": "Triplet", "vogels": "$+$iSTDP",
         "frozen": "Frozen", "ee_off": "$-$Recurrence",
         "ie_off": "$-$Inhibition", "base_rnd": "Random"}
 
@@ -134,8 +134,8 @@ def tab_phase1(D):
     return rf"""\begin{{table}}[t]
 \centering
 \caption{{Unsupervised model, in percentage points of accuracy on the linear probe,
-against \textit{{Baseline}}: oriented receptive fields under trace-STDP, with recurrent excitation
-and fixed lateral inhibition. Every row changes one thing from Baseline, so a positive
+against \textit{{Default}}: oriented receptive fields under trace-STDP, with recurrent excitation
+and fixed lateral inhibition. Every row changes one thing from Default, so a positive
 entry means that change improves on it. Entries without a marker have intervals spanning
 zero.}}
 \label{{tab:phase1}}

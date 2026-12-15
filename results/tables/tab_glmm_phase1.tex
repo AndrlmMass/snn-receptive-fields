@@ -1,7 +1,7 @@
 \footnotesize{
 \begin{longtable}{lrrrl}
     \caption{Experiment 1 beta-binomial GLMM of linear classifier accuracy: fixed-effect estimates
-    on the logit scale. The reference cell is \textit{Baseline} (oriented receptive fields
+    on the logit scale. The reference cell is \textit{Default} (oriented receptive fields
     under trace-STDP, with recurrent excitation and fixed lateral inhibition) on MNIST,
     so each \textit{configuration} row is the effect on MNIST of changing that one
     component and each interaction row is how that effect changes on the named
@@ -15,7 +15,7 @@
     \midrule
     \endhead
     $\hat{\beta}_0$ (intercept) & 2.262 & 144.83 & $<.001$ & ***\\
-    \multicolumn{5}{l}{\textit{Configuration (vs.\ Baseline)}}\\
+    \multicolumn{5}{l}{\textit{Configuration (vs.\ Default)}}\\
     $\hat{\beta}_{1}$ (Random) & $-$.072 & $-$3.30 & $<.001$ & ***\\
     $\hat{\beta}_{2}$ ($-$Recurrence) & .082 & 3.63 & $<.001$ & ***\\
     $\hat{\beta}_{3}$ (Frozen) & .290 & 12.30 & $<.001$ & ***\\
