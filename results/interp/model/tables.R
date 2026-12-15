@@ -44,7 +44,7 @@ pretty_term <- function(tm) {
   tm <- gsub("^\\(Intercept\\)$", "intercept", tm)
   # Base/+/- names as in the Methods: signed labels add or remove a component,
   # unsigned ones replace it.
-  tm <- gsub("condbase_ori",  "Baseline",           tm)
+  tm <- gsub("condbase_ori",  "Default",           tm)
   tm <- gsub("condbase_rnd",  "Random",         tm)
   tm <- gsub("condfrozen",    "Frozen",         tm)
   tm <- gsub("condtriplet",   "Triplet",        tm)
@@ -117,7 +117,7 @@ L <- c(
   "\\footnotesize{",
   "\\begin{longtable}{lrrrl}",
   "    \\caption{Experiment 1 beta-binomial GLMM of linear classifier accuracy: fixed-effect estimates",
-  "    on the logit scale. The reference cell is \\textit{Baseline} (oriented receptive fields",
+  "    on the logit scale. The reference cell is \\textit{Default} (oriented receptive fields",
   "    under trace-STDP, with recurrent excitation and fixed lateral inhibition) on MNIST,",
   "    so each \\textit{configuration} row is the effect on MNIST of changing that one",
   "    component and each interaction row is how that effect changes on the named",
@@ -132,7 +132,7 @@ L <- c(
   "    \\endhead",
   sprintf("    $\\hat{\\beta}_0$ (intercept) & %s & %s & %s & %s\\\\",
           num(C1$est[1]), zed(C1$z[1]), pval(C1$p[1]), stars(C1$p[1])),
-  "    \\multicolumn{5}{l}{\\textit{Configuration (vs.\\ Baseline)}}\\\\",
+  "    \\multicolumn{5}{l}{\\textit{Configuration (vs.\\ Default)}}\\\\",
   sapply(icf, row1),
   "    \\multicolumn{5}{l}{\\textit{Dataset (vs.\\ MNIST)}}\\\\",
   sapply(ids, row1),

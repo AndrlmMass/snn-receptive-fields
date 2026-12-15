@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Spiking neural network with oriented receptive fields, trace-STDP and reward-modulated Hebbian learning"
 readme = "README.md"
 license = { file = "LICENSE" }
-authors = [{ name = "Anonymous" }]
+authors = [{ name = "Andreas Massey" }, { name = "Domantas Sakalys" }]
 requires-python = ">=3.12"
 # Lower bounds follow the tested environment; environment.yml pins the exact versions.
 dependencies = [

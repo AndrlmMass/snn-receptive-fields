@@ -39,6 +39,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
 
+from plot_risk_coverage import pct
+
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 PHASE2 = os.path.join(REPO, "results", "interp", "json", "experiments", "RF_article",
                       "interp", "mnist_family_sweep", "results", "run_20260819_112250")
@@ -109,7 +111,7 @@ X_MIN, X_MAX = 0.30, 1.035
 X_PAD = 0.055           # keep labels this far inside the axes on both sides
 # Room to the right of the coverage-1 anchors for their printed values. Set in main()
 # only when those labels are switched on, so the plot area is not given away otherwise.
-X_MAX_LABELLED = 1.125
+X_MAX_LABELLED = 1.30   # room for "notMNIST 80.9%" beside the anchors
 FS_ANCHOR = 8.5         # the anchor values are read one at a time; they can sit below
                         # the series labels without becoming illegible
 TARGET_MARK = "D"       # one shape for every target crossing, so it reads as a class
@@ -260,7 +262,8 @@ def panel(axes, data, title=None, yaxis="accuracy", bands=None, target=0.95,
         ax.set_xlim(X_MIN, X_MAX)
         # Coverage cannot exceed 1: the axis line and ticks stop there, and the space to
         # the right only holds the printed full-coverage accuracies.
-        ax.set_xticks(np.round(np.arange(X_MIN, 1.0001, 0.1), 2))
+        # every 20%: with percent labels, ten-point steps run into each other at print width
+        ax.set_xticks(np.round(np.arange(0.4, 1.0001, 0.2), 2))
         ax.spines["bottom"].set_bounds(X_MIN, 1.0)
         ax.grid(False, axis="x")
         ax.grid(True, which="major", color=GRID, lw=0.4)
@@ -307,7 +310,9 @@ def panel(axes, data, title=None, yaxis="accuracy", bands=None, target=0.95,
             # Printed beside the coverage-1 anchor because the comparison hinges on where
             # each curve starts, and five curves entering a shared axis at five different
             # heights cannot be read off the ticks to three decimals.
-            host_for(b)[0].text(1.012, b, f"{b:.3f}", color=COLOR[ds],
+            # Direct label (name + full-coverage accuracy) instead of a legend box, as in
+            # the other article figures.
+            host_for(b)[0].text(1.018, b, f"{PRETTY[ds]} {100 * b:.1f}%", color=COLOR[ds],
                                 fontsize=FS_ANCHOR, ha="left", va="center", zorder=6,
                                 path_effects=[pe.withStroke(linewidth=1.5,
                                                             foreground="white")])
@@ -325,9 +330,12 @@ def panel(axes, data, title=None, yaxis="accuracy", bands=None, target=0.95,
                     fontsize=FS_ANCHOR, ha="left", va="bottom", zorder=6)
             break
 
-    axes[0].legend(loc="lower left", bbox_to_anchor=(0.03, 0.01), fontsize=FS_ANCHOR, frameon=True,
-                   edgecolor=AXIS, fancybox=False, handlelength=2.6, borderpad=0.3, labelspacing=0.3)
-    axes[-1].set_xlabel("coverage (fraction answered)", fontsize=FS_LABEL, color=INK)
+    # Percent axes, as in the Experiment 1 and 2 figures and the text.
+    for ax in axes:
+        ax.xaxis.set_major_formatter(plt.FuncFormatter(pct))
+        if not log:
+            ax.yaxis.set_major_formatter(plt.FuncFormatter(pct))
+    axes[-1].set_xlabel("coverage (test images answered)", fontsize=FS_LABEL, color=INK)
     if title:
         axes[0].set_title(title, fontsize=FS_LABEL, color=MUTED, loc="left", pad=8)
 

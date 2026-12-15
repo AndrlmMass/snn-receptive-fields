@@ -1,5 +1,5 @@
 """
-Supervised model, four datasets: RF vs Random vs Frozen, one bar per cell.
+Supervised model, four datasets: RF vs Random vs Frozen, one box per cell.
 
 Each box is the GLMM's predictive distribution for that cell (2000 joint fixed-effect draws
 from results/interp/model/prediction_draws.csv, phase 2, learned readout; whiskers 2.5-97.5%),
@@ -97,27 +97,20 @@ def load_draws():
 
 
 def figure(data, draws, out_path, theme="light", palette="project"):
-    """One panel per dataset (2 x 2, black and white), bars on per-dataset y-ranges.
+    """One panel per dataset (2 x 2, black and white), boxes on per-dataset y-ranges.
 
-    Bars replaced the boxes on 2026-11-20. Each panel spans its own data range, as the
-    boxes did, so bars start at the panel's lower axis edge, not at 0: bar heights compare
-    within a panel only. Conditions are named under the bottom row; fill/hatch match the
-    Experiment 1 figure.
+    Boxes, drawn as in the Experiment 1
+    figure: box = interquartile range of the GLMM predictive draws, line = median, whiskers =
+    2.5-97.5th percentile, circles = the observed seeds. All boxes are plain white -- the
+    condition names under the bottom row identify them.
+    Each panel spans its own data range so the seed-to-seed variance stays visible.
     """
     T = THEMES[theme]
-    FILL = {"frozen": ("#d9d9d9", ""), "random": ("white", "//////"), "oriented": ("none", "")}
-    MARK = {"frozen": "o", "random": "o", "oriented": "o"}   # seeds: plain circles; the box fill/hatch carries identity
-    SHORT = {"frozen": "frozen", "random": "random", "oriented": "RF"}
-    plt.rcParams["hatch.linewidth"] = 0.5
     nds = len(DATASETS)
     # 2 x 2, as the Experiment 1 figure: a single row at print width leaves the panels too narrow.
     fig, axes = plt.subplots(2, 2, figsize=(5.39, 3.9), facecolor=T["surface"])
     axes = axes.ravel()
-    # Bars (2026-11-20): bar = mean GLMM-predicted accuracy, whisker = its 95% interval
-    # (2.5-97.5th percentile of the predictive draws), circles = the observed seeds. Each
-    # panel spans its own data range (author's choice), so bars start at the panel's lower
-    # axis edge rather than at 0; the caption says so.
-    width = 0.62
+    width = 0.50
     for k, (ax, ds) in enumerate(zip(axes, DATASETS)):
         allv = []
         for cond in ORDER:
@@ -132,33 +125,32 @@ def figure(data, draws, out_path, theme="light", palette="project"):
         start = min(max(start, np.ceil(hi_) - (N_YTICKS - 1) * step), np.floor(lo_))
         ticks = (start + step * np.arange(N_YTICKS)) / 100
         edge = 0.04 * (ticks[-1] - ticks[0])
-        floor = ticks[0] - edge
         for j, cond in enumerate(ORDER):
             vals, pred = data[ds][cond], draws[ds][cond]
             if not vals or not pred:
                 continue
-            fc, hatch = FILL[cond]
-            m = float(np.mean(pred)); lo, hi = np.percentile(pred, [2.5, 97.5])
-            ax.bar(j, m - floor, width, bottom=floor, color="white" if fc == "none" else fc,
-                   hatch=hatch, edgecolor="black", lw=0.7, zorder=3)
-            ax.errorbar(j, m, yerr=[[m - lo], [hi - m]], fmt="none", ecolor="black",
-                        elinewidth=0.6, capsize=1.5, capthick=0.6, zorder=4)
-            # seeds on the bar, spread slightly so coincident values stay visible
-            ax.scatter(j + np.linspace(-0.12, 0.12, len(vals)), vals, s=7,
-                       marker=MARK[cond], facecolors="white", edgecolors="black",
-                       linewidths=0.5, zorder=5, clip_on=False)
+            b = ax.boxplot([pred], positions=[j], widths=width, patch_artist=True,
+                           whis=(2.5, 97.5), showfliers=False, zorder=3)
+            for p in b["boxes"]:   p.set(facecolor="white", edgecolor="black", linewidth=0.7)
+            for key in ("whiskers", "caps"):
+                for p in b[key]:   p.set(color="black", linewidth=0.6)
+            for p in b["medians"]: p.set(color="black", linewidth=1.2)
+            # seeds on the box, spread slightly so coincident values stay visible
+            ax.scatter(j + np.linspace(-0.10, 0.10, len(vals)), vals, s=7, marker="o",
+                       facecolors="white", edgecolors="black", linewidths=0.5, zorder=5,
+                       clip_on=False)
         style_axes(ax, T, "", "", fs_label=F_TICK, fs_tick=F_TICK)
         ax.tick_params(length=2.5, width=0.6)
         for sp in ("left", "bottom"): ax.spines[sp].set_linewidth(0.6)
         for gl in ax.get_ygridlines(): gl.set_linewidth(0.4)
         ax.set_yticks(ticks)
-        ax.set_ylim(floor, ticks[-1] + edge)
+        ax.set_ylim(ticks[0] - edge, ticks[-1] + edge)
         ax.set_xticks(range(len(ORDER)))
         if k >= 2:   # condition names under the bottom row only, as in the Experiment 1 figure
             ax.set_xticklabels([FLAT[c] for c in ORDER], fontsize=F_TICK)
         else:
             ax.tick_params(axis="x", labelbottom=False)
-        ax.set_xlim(-0.6, len(ORDER) - 0.4)   # symmetric, so the title centres on the bars
+        ax.set_xlim(-0.6, len(ORDER) - 0.4)   # symmetric, so the title centres on the boxes
         ax.yaxis.set_major_formatter(plt.FuncFormatter(pct))
         ax.set_title(PRETTY[ds], fontsize=F_TITLE, color=T["ink"], pad=3)
     for ax in (axes[0], axes[2]):

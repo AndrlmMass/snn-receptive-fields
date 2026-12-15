@@ -1,7 +1,8 @@
 # Receptive fields in spiking neural networks
 
 Code and per-run outputs for the article *Biological Realism in Spiking Neural Networks:
-Receptive Fields, Reward-Modulated Plasticity, and Prediction Reliability*.
+Receptive Fields, Reward-Modulated Plasticity, and Prediction Reliability* by Andreas Massey,
+Domantas Sakalys, Torbjørn Vefferstad Ness, Gaute Einevoll and Aliaksandr Hubin.
 
 ## Overview
 
@@ -36,7 +37,7 @@ results/                        run outputs (see "Included results"), GLMM input
 ```
 
 In the code, `phase1` = Experiment 1 and `phase2` = Experiment 2. Condition labels map to
-the article as follows. Experiment 1: `base_ori` Baseline, `base_rnd` Random, `triplet`
+the article as follows. Experiment 1: `base_ori` Default, `base_rnd` Random, `triplet`
 Triplet, `frozen` Frozen, `ee_off` -Recurrence, `ie_off` -Inhibition, `vogels` +iSTDP.
 Experiment 2: `oriented` RF, `random` Random, `frozen` Frozen.
 
@@ -187,6 +188,17 @@ scripts at the new folders.
   its per-task harness command can be run by hand.
 - `environment.yml` is Linux-specific (conda build strings, CUDA wheels pulled in by
   `torch`); the code itself runs on CPU.
+
+## Citation
+
+```bibtex
+@misc{massey_biological_2026,
+  title  = {Biological Realism in Spiking Neural Networks: Receptive Fields, Reward-Modulated Plasticity, and Prediction Reliability},
+  author = {Massey, Andreas and Sakalys, Domantas and Ness, Torbj{\o}rn Vefferstad and Einevoll, Gaute and Hubin, Aliaksandr},
+  year   = {2026},
+  url    = {https://github.com/AndrlmMass/snn-receptive-fields}
+}
+```
 
 ## Licence
 
